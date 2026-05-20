@@ -1,73 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
-// void main() {
-//   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-//     statusBarColor: Colors.transparent,
-//     statusBarIconBrightness: Brightness.dark,
-//   ));
-//   runApp(const SchoolApp());
-// }
-
-// class SchoolApp extends StatelessWidget {
-//   const SchoolApp({Key? key}) : super(key: key);
-//   @override
-//   Widget build(BuildContext context) => MaterialApp(
-//         debugShowCheckedModeBanner: false,
-//         theme: ThemeData(
-//           useMaterial3: true,
-//           fontFamily: 'Nunito',
-//           scaffoldBackgroundColor: const Color(0xFFF8F9FF),
-//         ),
-//         home: const ScheduleScreen(),
-//       );
-// }
+import 'package:school_management_application/models/class_period.dart';
+import 'package:school_management_application/utils/theme_constants.dart';
 
 // ─────────────────────────────────────────────
 // THEME CONSTANTS
 // ─────────────────────────────────────────────
-class C {
-  static const primary = Color(0xFF4361EE);
-  static const surface = Color(0xFFF8F9FF);
-  static const cardBg = Colors.white;
-  static const textDark = Color(0xFF0D1321);
-  static const textMid = Color(0xFF4A5568);
-  static const textLight = Color(0xFF9AA5B4);
-  static const tiffin = Color(0xFFFF9F1C);
-  static const gridLine = Color(0xFFEDF0F7);
-  static const nowLine = Color(0xFFEF233C);
-}
-
-// ─────────────────────────────────────────────
-// DATA MODELS
-// ─────────────────────────────────────────────
-
-/// A period defined by start/end in minutes-from-midnight
-class Period {
-  final String label; // "P1", "Tiffin", etc.
-  final int startMin; // e.g. 480 = 08:00
-  final int endMin;
-  final bool isTiffin;
-
-  const Period({
-    required this.label,
-    required this.startMin,
-    required this.endMin,
-    this.isTiffin = false,
-  });
-
-  Duration get duration => Duration(minutes: endMin - startMin);
-  String get startTime => _fmt(startMin);
-  String get endTime => _fmt(endMin);
-
-  static String _fmt(int min) {
-    final h = min ~/ 60;
-    final m = min % 60;
-    final suffix = h < 12 ? 'AM' : 'PM';
-    final hh = h > 12 ? h - 12 : (h == 0 ? 12 : h);
-    return '$hh:${m.toString().padLeft(2, '0')} $suffix';
-  }
-}
 
 /// A scheduled class block on a given day
 class ClassBlock {
@@ -123,352 +61,352 @@ const List<String> kDaysFull = [
 
 final List<ClassBlock> kClasses = [
   // ── Monday
-  ClassBlock(
+  const ClassBlock(
       subject: 'Mathematics',
       teacher: 'Mr. Rahman',
       room: 'R-101',
       dayIndex: 0,
       startMin: 480,
       endMin: 525,
-      color: const Color(0xFF4361EE)),
-  ClassBlock(
+      color: Color(0xFF4361EE)),
+  const ClassBlock(
       subject: 'Physics',
       teacher: 'Ms. Khatun',
       room: 'R-203',
       dayIndex: 0,
       startMin: 525,
       endMin: 570,
-      color: const Color(0xFF0ABFA3)),
-  ClassBlock(
+      color: Color(0xFF0ABFA3)),
+  const ClassBlock(
       subject: 'English',
       teacher: 'Mr. Hossain',
       room: 'R-102',
       dayIndex: 0,
       startMin: 570,
       endMin: 615,
-      color: const Color(0xFFF72585)),
-  ClassBlock(
+      color: Color(0xFFF72585)),
+  const ClassBlock(
       subject: 'Chemistry',
       teacher: 'Ms. Parvin',
       room: 'Lab-1',
       dayIndex: 0,
       startMin: 615,
       endMin: 660,
-      color: const Color(0xFF7048E8)),
-  ClassBlock(
+      color: Color(0xFF7048E8)),
+  const ClassBlock(
       subject: 'History',
       teacher: 'Mr. Alam',
       room: 'R-104',
       dayIndex: 0,
       startMin: 750,
       endMin: 795,
-      color: const Color(0xFFF79009)),
-  ClassBlock(
+      color: Color(0xFFF79009)),
+  const ClassBlock(
       subject: 'Computer Sc',
       teacher: 'Ms. Akter',
       room: 'Lab-2',
       dayIndex: 0,
       startMin: 795,
       endMin: 840,
-      color: const Color(0xFF3BC9DB)),
-  ClassBlock(
+      color: Color(0xFF3BC9DB)),
+  const ClassBlock(
       subject: 'Art',
       teacher: 'Mr. Kamal',
       room: 'R-105',
       dayIndex: 0,
       startMin: 840,
       endMin: 885,
-      color: const Color(0xFFE84855)),
+      color: Color(0xFFE84855)),
 
   // ── Tuesday
-  ClassBlock(
+  const ClassBlock(
       subject: 'Biology',
       teacher: 'Ms. Sultana',
       room: 'Lab-1',
       dayIndex: 1,
       startMin: 480,
       endMin: 525,
-      color: const Color(0xFF12B76A)),
-  ClassBlock(
+      color: Color(0xFF12B76A)),
+  const ClassBlock(
       subject: 'Mathematics',
       teacher: 'Mr. Rahman',
       room: 'R-101',
       dayIndex: 1,
       startMin: 525,
       endMin: 570,
-      color: const Color(0xFF4361EE)),
-  ClassBlock(
+      color: Color(0xFF4361EE)),
+  const ClassBlock(
       subject: 'Physics',
       teacher: 'Ms. Khatun',
       room: 'R-203',
       dayIndex: 1,
       startMin: 570,
       endMin: 615,
-      color: const Color(0xFF0ABFA3)),
-  ClassBlock(
+      color: Color(0xFF0ABFA3)),
+  const ClassBlock(
       subject: 'English',
       teacher: 'Mr. Hossain',
       room: 'R-102',
       dayIndex: 1,
       startMin: 615,
       endMin: 660,
-      color: const Color(0xFFF72585)),
-  ClassBlock(
+      color: Color(0xFFF72585)),
+  const ClassBlock(
       subject: 'Chemistry',
       teacher: 'Ms. Parvin',
       room: 'Lab-1',
       dayIndex: 1,
       startMin: 750,
       endMin: 795,
-      color: const Color(0xFF7048E8)),
-  ClassBlock(
+      color: Color(0xFF7048E8)),
+  const ClassBlock(
       subject: 'History',
       teacher: 'Mr. Alam',
       room: 'R-104',
       dayIndex: 1,
       startMin: 795,
       endMin: 840,
-      color: const Color(0xFFF79009)),
-  ClassBlock(
+      color: Color(0xFFF79009)),
+  const ClassBlock(
       subject: 'Computer Sc',
       teacher: 'Ms. Akter',
       room: 'Lab-2',
       dayIndex: 1,
       startMin: 840,
       endMin: 885,
-      color: const Color(0xFF3BC9DB)),
+      color: Color(0xFF3BC9DB)),
 
   // ── Wednesday
-  ClassBlock(
+  const ClassBlock(
       subject: 'English',
       teacher: 'Mr. Hossain',
       room: 'R-102',
       dayIndex: 2,
       startMin: 480,
       endMin: 525,
-      color: const Color(0xFFF72585)),
-  ClassBlock(
+      color: Color(0xFFF72585)),
+  const ClassBlock(
       subject: 'History',
       teacher: 'Mr. Alam',
       room: 'R-104',
       dayIndex: 2,
       startMin: 525,
       endMin: 570,
-      color: const Color(0xFFF79009)),
-  ClassBlock(
+      color: Color(0xFFF79009)),
+  const ClassBlock(
       subject: 'Mathematics',
       teacher: 'Mr. Rahman',
       room: 'R-101',
       dayIndex: 2,
       startMin: 570,
       endMin: 615,
-      color: const Color(0xFF4361EE)),
-  ClassBlock(
+      color: Color(0xFF4361EE)),
+  const ClassBlock(
       subject: 'Biology',
       teacher: 'Ms. Sultana',
       room: 'Lab-1',
       dayIndex: 2,
       startMin: 615,
       endMin: 660,
-      color: const Color(0xFF12B76A)),
-  ClassBlock(
+      color: Color(0xFF12B76A)),
+  const ClassBlock(
       subject: 'Art',
       teacher: 'Mr. Kamal',
       room: 'R-105',
       dayIndex: 2,
       startMin: 750,
       endMin: 795,
-      color: const Color(0xFFE84855)),
-  ClassBlock(
+      color: Color(0xFFE84855)),
+  const ClassBlock(
       subject: 'Physics',
       teacher: 'Ms. Khatun',
       room: 'R-203',
       dayIndex: 2,
       startMin: 795,
       endMin: 840,
-      color: const Color(0xFF0ABFA3)),
-  ClassBlock(
+      color: Color(0xFF0ABFA3)),
+  const ClassBlock(
       subject: 'Chemistry',
       teacher: 'Ms. Parvin',
       room: 'Lab-1',
       dayIndex: 2,
       startMin: 840,
       endMin: 885,
-      color: const Color(0xFF7048E8)),
+      color: Color(0xFF7048E8)),
 
   // ── Thursday
-  ClassBlock(
+  const ClassBlock(
       subject: 'Computer Sc',
       teacher: 'Ms. Akter',
       room: 'Lab-2',
       dayIndex: 3,
       startMin: 480,
       endMin: 525,
-      color: const Color(0xFF3BC9DB)),
-  ClassBlock(
+      color: Color(0xFF3BC9DB)),
+  const ClassBlock(
       subject: 'English',
       teacher: 'Mr. Hossain',
       room: 'R-102',
       dayIndex: 3,
       startMin: 525,
       endMin: 570,
-      color: const Color(0xFFF72585)),
-  ClassBlock(
+      color: Color(0xFFF72585)),
+  const ClassBlock(
       subject: 'Biology',
       teacher: 'Ms. Sultana',
       room: 'Lab-1',
       dayIndex: 3,
       startMin: 570,
       endMin: 615,
-      color: const Color(0xFF12B76A)),
-  ClassBlock(
+      color: Color(0xFF12B76A)),
+  const ClassBlock(
       subject: 'Physics',
       teacher: 'Ms. Khatun',
       room: 'R-203',
       dayIndex: 3,
       startMin: 615,
       endMin: 660,
-      color: const Color(0xFF0ABFA3)),
-  ClassBlock(
+      color: Color(0xFF0ABFA3)),
+  const ClassBlock(
       subject: 'Mathematics',
       teacher: 'Mr. Rahman',
       room: 'R-101',
       dayIndex: 3,
       startMin: 750,
       endMin: 795,
-      color: const Color(0xFF4361EE)),
-  ClassBlock(
+      color: Color(0xFF4361EE)),
+  const ClassBlock(
       subject: 'Art',
       teacher: 'Mr. Kamal',
       room: 'R-105',
       dayIndex: 3,
       startMin: 795,
       endMin: 840,
-      color: const Color(0xFFE84855)),
-  ClassBlock(
+      color: Color(0xFFE84855)),
+  const ClassBlock(
       subject: 'History',
       teacher: 'Mr. Alam',
       room: 'R-104',
       dayIndex: 3,
       startMin: 840,
       endMin: 885,
-      color: const Color(0xFFF79009)),
+      color: Color(0xFFF79009)),
 
   // ── Friday
-  ClassBlock(
+  const ClassBlock(
       subject: 'Chemistry',
       teacher: 'Ms. Parvin',
       room: 'Lab-1',
       dayIndex: 4,
       startMin: 480,
       endMin: 525,
-      color: const Color(0xFF7048E8)),
-  ClassBlock(
+      color: Color(0xFF7048E8)),
+  const ClassBlock(
       subject: 'Biology',
       teacher: 'Ms. Sultana',
       room: 'Lab-1',
       dayIndex: 4,
       startMin: 525,
       endMin: 570,
-      color: const Color(0xFF12B76A)),
-  ClassBlock(
+      color: Color(0xFF12B76A)),
+  const ClassBlock(
       subject: 'Art',
       teacher: 'Mr. Kamal',
       room: 'R-105',
       dayIndex: 4,
       startMin: 570,
       endMin: 615,
-      color: const Color(0xFFE84855)),
-  ClassBlock(
+      color: Color(0xFFE84855)),
+  const ClassBlock(
       subject: 'Computer Sc',
       teacher: 'Ms. Akter',
       room: 'Lab-2',
       dayIndex: 4,
       startMin: 615,
       endMin: 660,
-      color: const Color(0xFF3BC9DB)),
-  ClassBlock(
+      color: Color(0xFF3BC9DB)),
+  const ClassBlock(
       subject: 'Physics',
       teacher: 'Ms. Khatun',
       room: 'R-203',
       dayIndex: 4,
       startMin: 750,
       endMin: 795,
-      color: const Color(0xFF0ABFA3)),
-  ClassBlock(
+      color: Color(0xFF0ABFA3)),
+  const ClassBlock(
       subject: 'English',
       teacher: 'Mr. Hossain',
       room: 'R-102',
       dayIndex: 4,
       startMin: 795,
       endMin: 840,
-      color: const Color(0xFFF72585)),
-  ClassBlock(
+      color: Color(0xFFF72585)),
+  const ClassBlock(
       subject: 'Mathematics',
       teacher: 'Mr. Rahman',
       room: 'R-101',
       dayIndex: 4,
       startMin: 840,
       endMin: 885,
-      color: const Color(0xFF4361EE)),
+      color: Color(0xFF4361EE)),
 
   // ── Saturday
-  ClassBlock(
+  const ClassBlock(
       subject: 'History',
       teacher: 'Mr. Alam',
       room: 'R-104',
       dayIndex: 5,
       startMin: 480,
       endMin: 525,
-      color: const Color(0xFFF79009)),
-  ClassBlock(
+      color: Color(0xFFF79009)),
+  const ClassBlock(
       subject: 'Computer Sc',
       teacher: 'Ms. Akter',
       room: 'Lab-2',
       dayIndex: 5,
       startMin: 525,
       endMin: 570,
-      color: const Color(0xFF3BC9DB)),
-  ClassBlock(
+      color: Color(0xFF3BC9DB)),
+  const ClassBlock(
       subject: 'Chemistry',
       teacher: 'Ms. Parvin',
       room: 'Lab-1',
       dayIndex: 5,
       startMin: 570,
       endMin: 615,
-      color: const Color(0xFF7048E8)),
-  ClassBlock(
+      color: Color(0xFF7048E8)),
+  const ClassBlock(
       subject: 'Mathematics',
       teacher: 'Mr. Rahman',
       room: 'R-101',
       dayIndex: 5,
       startMin: 615,
       endMin: 660,
-      color: const Color(0xFF4361EE)),
-  ClassBlock(
+      color: Color(0xFF4361EE)),
+  const ClassBlock(
       subject: 'Biology',
       teacher: 'Ms. Sultana',
       room: 'Lab-1',
       dayIndex: 5,
       startMin: 750,
       endMin: 795,
-      color: const Color(0xFF12B76A)),
-  ClassBlock(
+      color: Color(0xFF12B76A)),
+  const ClassBlock(
       subject: 'History',
       teacher: 'Mr. Alam',
       room: 'R-104',
       dayIndex: 5,
       startMin: 795,
       endMin: 840,
-      color: const Color(0xFFF79009)),
-  ClassBlock(
+      color: Color(0xFFF79009)),
+  const ClassBlock(
       subject: 'Art',
       teacher: 'Mr. Kamal',
       room: 'R-105',
       dayIndex: 5,
       startMin: 840,
       endMin: 885,
-      color: const Color(0xFFE84855)),
+      color: Color(0xFFE84855)),
 ];
 
 // ─────────────────────────────────────────────
@@ -600,9 +538,9 @@ class _ScheduleScreenState extends State<ScheduleScreen>
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+              const Text(
                 'Class Schedule',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w900,
                   color: C.textDark,
@@ -771,7 +709,7 @@ class _ScheduleScreenState extends State<ScheduleScreen>
         // ── Sticky header row (day names)
         Row(
           children: [
-            SizedBox(width: kTimeColW), // spacer above time col
+            const SizedBox(width: kTimeColW), // spacer above time col
             Expanded(
               child: SingleChildScrollView(
                 controller: _headerScroll,
@@ -826,7 +764,7 @@ class _ScheduleScreenState extends State<ScheduleScreen>
             color:
                 isSelected ? C.primary.withOpacity(0.05) : Colors.transparent,
             border: Border(
-              right: BorderSide(color: C.gridLine, width: 1),
+              right: const BorderSide(color: C.gridLine, width: 1),
               bottom: isSelected
                   ? const BorderSide(color: C.primary, width: 2.5)
                   : BorderSide.none,
@@ -946,7 +884,7 @@ class _ScheduleScreenState extends State<ScheduleScreen>
             // repeating label across each column
             ...List.generate(
                 6,
-                (_) => SizedBox(
+                (_) => const SizedBox(
                       width: kDayColW,
                       child: Center(
                         child: Row(
@@ -954,7 +892,7 @@ class _ScheduleScreenState extends State<ScheduleScreen>
                           children: [
                             Icon(Icons.lunch_dining_rounded,
                                 size: 13, color: C.tiffin),
-                            const SizedBox(width: 4),
+                            SizedBox(width: 4),
                             Text(
                               'Tiffin  12:00–12:30',
                               style: TextStyle(

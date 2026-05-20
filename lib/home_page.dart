@@ -1,32 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:school_management_application/Features/Attendance/attendance_screen.dart';
+import 'package:school_management_application/Features/Leave/leave_screen.dart';
 import 'package:school_management_application/full_schedule.dart';
 import 'package:school_management_application/models/activity_item.dart';
 import 'package:school_management_application/models/feature_tile.dart';
 import 'package:school_management_application/models/user_model.dart';
 
-void main() {
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.dark,
-    ),
-  );
-  runApp(const SchoolApp());
-}
+// void main() {
+//   SystemChrome.setSystemUIOverlayStyle(
+//     const SystemUiOverlayStyle(
+//       statusBarColor: Colors.transparent,
+//       statusBarIconBrightness: Brightness.dark,
+//     ),
+//   );
+//   runApp(const SchoolApp());
+// }
 
-class SchoolApp extends StatelessWidget {
-  const SchoolApp({Key? key}) : super(key: key);
+// class SchoolApp extends StatelessWidget {
+//   const SchoolApp({Key? key}) : super(key: key);
 
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      home: const HomePage(),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return MaterialApp(
+//       debugShowCheckedModeBanner: false,
+//       theme: AppTheme.lightTheme,
+//       home: const HomePage(),
+//     );
+//   }
+// }
 
 // ─────────────────────────────────────────────
 // THEME
@@ -65,6 +67,25 @@ const AppUser currentUser = AppUser(
   avatarUrl:
       'https://api.dicebear.com/7.x/notionists/png?seed=john&backgroundColor=b6e3f4',
   role: UserRole.student,
+  userId: '',
+  email: '',
+  userPass: '',
+  userPhone: '',
+  studentInfo: const StudentInfo(
+    studentClass: 'Class 10',
+    rollNumber: '12345',
+    section: 'Section A',
+    studentId: 'STU001',
+  ),
+  teacherInfo: TeacherInfo(
+      subject: "Mathematics",
+      experience: "2year",
+      assignedClasses: ["IX"],
+      teacherName: "Zulfiqar Rahman",
+      teacherShift: "Morning",
+      teacherSubject: "Mathematics",
+      jobId: "T001",
+      teacherDesignation: "Senior Teacher"),
 );
 
 final List<FeatureTile> studentFeatures = [
@@ -159,10 +180,10 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppTheme.surface,
-      body: SafeArea(
-        child: CustomScrollView(
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: AppTheme.surface,
+        body: CustomScrollView(
           slivers: [
             // ── Header ──
             SliverToBoxAdapter(child: _buildHeader()),
@@ -177,7 +198,10 @@ class _HomePageState extends State<HomePage> {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               sliver: SliverGrid(
                 delegate: SliverChildBuilderDelegate(
-                  (ctx, i) => _FeatureCard(tile: studentFeatures[i]),
+                  (ctx, i) => _FeatureCard(
+                    tile: studentFeatures[i],
+                    onTap: () => onSelectNavigation(studentFeatures[i].label),
+                  ),
                   childCount: studentFeatures.length,
                 ),
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -208,8 +232,8 @@ class _HomePageState extends State<HomePage> {
             ),
           ],
         ),
+        bottomNavigationBar: _buildBottomNav(),
       ),
-      bottomNavigationBar: _buildBottomNav(),
     );
   }
 
@@ -312,6 +336,46 @@ class _HomePageState extends State<HomePage> {
         ],
       ),
     );
+  }
+
+  void onSelectNavigation(String label) {
+    // Handle feature navigation based on label
+    switch (label) {
+      case 'Assignment':
+        // Navigate to Assignment screen
+        break;
+      case 'Transport':
+        // Navigate to Transport screen
+        break;
+      case 'Exam':
+        // Navigate to Exam screen
+        break;
+      case 'Attendance':
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const AttendanceScreen()),
+        );
+        break;
+      case 'Leave':
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const LeaveApplicationScreen()),
+        );
+        break;
+      case 'Library':
+        // Navigate to Library screen
+        break;
+      case 'Homework':
+        // Navigate to Homework screen
+        break;
+      case 'Schedule':
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const ScheduleScreen()),
+        );
+        break;
+      default:
+    }
   }
 
   Widget _iconButton({required IconData icon, bool badge = false}) {
@@ -429,16 +493,7 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           InkWell(
-            onTap: () {
-              if (action == 'See all') {
-                // Navigate to features page
-              } else if (action == 'Full schedule') {
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (_) => const ScheduleScreen()));
-              } else if (action == 'View all') {
-                // Navigate to activity page
-              }
-            },
+            onTap: () => _onSectionAction(action),
             child: Text(
               action,
               style: const TextStyle(
@@ -451,6 +506,22 @@ class _HomePageState extends State<HomePage> {
         ],
       ),
     );
+  }
+
+  void _onSectionAction(String action) {
+    switch (action) {
+      case 'Full schedule':
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const ScheduleScreen()),
+        );
+        break;
+      // case ''
+      case 'See all':
+        // Navigate to features page
+        break;
+      default:
+    }
   }
 
   // ── Schedule Strip ───────────────────────────
@@ -652,12 +723,14 @@ class _HomePageState extends State<HomePage> {
 // ─────────────────────────────────────────────
 class _FeatureCard extends StatelessWidget {
   final FeatureTile tile;
-  const _FeatureCard({required this.tile});
+  final VoidCallback onTap;
+
+  const _FeatureCard({required this.tile, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {},
+      onTap: onTap,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
